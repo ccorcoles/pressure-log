@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://accounts.google.com https://sheets.googleapis.com https://www.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pressure log</title>
+<meta name="description" content="Log blood pressure readings and print them for your doctor.">
+<meta name="theme-color" content="#e9eef2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121a21" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header>
+  <h1>Pressure log</h1>
+  <p id="status" role="status"></p>
+</header>
+
+<main>
+  <section class="entry" aria-labelledby="entry-title">
+    <h2 id="entry-title">New reading</h2>
+    <form id="reading" novalidate>
+      <div class="display">
+        <div><label for="sys"><span>Systolic</span><small>upper, mmHg</small></label>
+          <input id="sys" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="–"></div>
+        <div><label for="dia"><span>Diastolic</span><small>lower, mmHg</small></label>
+          <input id="dia" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="–"></div>
+        <div><label for="pulse"><span>Pulse</span><small>optional, beats/min</small></label>
+          <input id="pulse" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="–"></div>
+      </div>
+      <p id="problem" class="problem" role="alert" hidden></p>
+      <div class="fields">
+        <label class="field">Date and time <input id="at" type="datetime-local" required></label>
+        <fieldset>
+          <legend>Arm</legend>
+          <label><input type="radio" name="arm" value="left"> Left</label>
+          <label><input type="radio" name="arm" value="right"> Right</label>
+        </fieldset>
+        <label class="field">Note <input id="note" maxlength="200" autocomplete="off" placeholder="Before medication, after a walk"></label>
+      </div>
+      <div class="actions">
+        <button class="primary" id="save">Save reading</button>
+        <button type="button" id="cancel" hidden>Cancel</button>
+        <button type="button" id="delete" class="danger" hidden>Delete reading</button>
+      </div>
+    </form>
+    <div id="urgent" class="urgent" role="alert" hidden>
+      <p><strong>This reading is very high.</strong> Sit quietly for five minutes and measure again. If it is still this high, contact a doctor today.</p>
+      <p>If you have chest pain, trouble breathing, weakness, or trouble seeing or speaking, call emergency services now.</p>
+      <button type="button" id="urgent-close">Close</button>
+    </div>
+  </section>
+
+  <section class="log" aria-labelledby="log-title">
+    <h2 id="log-title">Readings</h2>
+    <div id="summary"></div>
+    <div id="list"></div>
+    <button type="button" id="more" hidden>Show older readings</button>
+  </section>
+
+  <section class="doctor" aria-labelledby="doctor-title">
+    <h2 id="doctor-title">For your doctor</h2>
+    <div id="google"></div>
+    <form id="profile" class="fields">
+      <label class="field">Name on the printed page <input name="name" maxlength="80" autocomplete="name"></label>
+      <label class="field">Date of birth <input name="born" type="date"></label>
+      <fieldset class="target">
+        <legend>Mark readings at or above</legend>
+        <input name="targetSys" inputmode="numeric" maxlength="3" aria-label="Systolic limit">
+        <span>/</span>
+        <input name="targetDia" inputmode="numeric" maxlength="3" aria-label="Diastolic limit">
+        <span>mmHg</span>
+      </fieldset>
+      <label class="field">Readings to print
+        <select name="days">
+          <option value="0">All readings</option>
+          <option value="7">Last 7 days</option>
+          <option value="30">Last 30 days</option>
+          <option value="90">Last 90 days</option>
+        </select>
+      </label>
+    </form>
+    <p class="hint">135/85 is a common limit for readings taken at home. Your doctor may give you a different one.</p>
+  </section>
+</main>
+
+<dialog id="ask" aria-labelledby="ask-text">
+  <p id="ask-text"></p>
+  <form method="dialog" id="ask-actions" class="actions"></form>
+</dialog>
+</body>
+</html>
